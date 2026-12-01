@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="APEX GYM - modern gym at Dukagjini Center, Prishtina, Kosovo.">
+
+    <!--Titulli, lidhja me CSS dhe Javascript--> 
+    <title>About Us | APEX GYM</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+
+</head>
+
+<body>
+
+    <!--====  NAVIGATION BAR  ====-->
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+
+            <a href="index.html" class="logo" aria-label="APEX GYM home">
+            APEX<span>GYM</span></a>
+
+            <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria aria-expanded="fals" aria-controls="nav-menu">
+            <span></span><span></span><span></span></button>
+
+            <ul class="nav-links" id="nav-menu">
+                <li><a href="index.html" aria-current="page">home</a></li>
+                <li><a href="coaches.html">Coaches</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="membership.html">Membership</a></li>
+                <li class="nav-guest"><a href="login.html">Log In</a></li>
+                <li class="nav-guest"><a href="signup.html" class="btn btn-small">Sign Up</a></li>
+
+                <!-- Showwn when logged in -->
+                <li class="nav-user" hidden>
+                    <span id="nav-username" class="nav-greeting"></span>
+                </li>
+                <li class="nav-user" hidden>
+                    <button type="button" id="logout-btn" class="btn btn-small btn-outline">Logout</button>
+                </li>
+            </ul>
+        </nav>
+     </header>
+
+    <main>
+
+        <header class="page-header">
+            <div class="container">
+                <h1>ABOUT APEX GYM</h1>
+                <p>A modern training space in Dukagjini Center, Prishtina.</p>
+            </div>
+        </header>
+
+        <!-- First Section -->
+        <section class="section section-light" aria-labelledby="intro-title">
+            <div class="container">
+                <div class="about-top">
+
+                    <div about-text>
+                        <h2 id="intro-title">Who we are</h2>
+                        <p>
+                            APEX GYM is a modern training space in Dukagjini Center, Prishtina.
+                            We keep things simple: good equipment, clear programs and a friendly
+                            team that helps beginners and and experienced lifters alike.
+                        </p>
+                        
+                        <div class="mission-vision">
+                            <div>
+                                <h3>Our mission</h3>
+                                <p>
+                                    To give everyone an affordable place to
+                                    train safely and see real progress.
+                                </p>
+                            </div>
+                            <div>
+                                <h3>Our vision</h3>
+                                <p>
+                                    To beceme the most trusted gym in the city. 
+                                    Built on strength, dicipline and community.
+                                </p>
+                            </div>
+                        </div>
+
+                            <h3>Facilities</h3>
+                            <p>
+                                Free weights area, strength machines, a Group
+                                fitness space and changing rooms.
+                            </p>
+                    </div>
+
+                    <img src="images/gym-interior.jpg" 
+                        alt="Modern gym interior with training equipment" 
+                        class="about-img">
+                            
+                </div>
+            </div>
+        </section>
+
+        <!-- Second Section -->
+        <section class="section section-dark" aria-labelledby="services-title">
+            <div class="container">
+                <h2 class="section-title" id="services-title">OUR SERVICES</h2>
+                <ul>
+                    <li>
+                        <h3>Gym / Weight Training</h3>
+                        <p>Free weights and machines for building strength at your own pace.</p>
+                    </li>
+
+                    <li>
+                        <h3>Personal Training</h3>
+                        <p>One-to-one sessions with a coach who builds a plan around your goals.</p>
+                    </li>
+
+                    <li>
+                        <h3>Group Fitness</h3>
+                        <p>Coach-led classes that keep you motivated alongside other members.</p>
+                    </li>
+
+                    <li>
+                        <h3>Strength &amp; Conditioning</h3>
+                        <p>Training that improves power, stamina and overall athletic fitness.</p>
+                    </li>
+
+                    <li>
+                        <h3></h3>
+                        <p></p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Supporting Information -->
+        <aside class="section section-light" aria-labelledby="visit-title">
+            <div class="container">
+
+                <h2 class="section-title" id="visit-title">VISIT US</h2>
+
+                <div class="info-box">
+                    <div>
+                        <h3>Location</h3>
+                        <p>Dukagjini Center, <br>Prishtin, Kosov.</p>
+                    </div>
+                    <div>
+                        <h3>Opening hours</h3>
+                        <dl class="hours">
+                            <dt>Monday - Friday</dt>
+                            <dd>06:00 AM - 12:00 AMc</dd>
+                            <dt>Saturday - Sunday</dt>
+                            <dd>10:00 AM - 10:00 AM</dd>
+                        </dl>
+                    </div>
+                    <div>
+                        <h3>Contact</h3>
+                        <p>Email: info@apexgym.com <br>
+                           Phone: +383 4X XXX XXX<br>
+                           <small>(demo contact details)</small>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </aside>
+
+    </main>
+    
+    
+    <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-columns">
+      <div>
+        <a href="index.html" class="logo">APEX<span>GYM</span></a>
+        <p>Train strong in the heart of Prishtina.</p>
+        <ul class="social">
+          <li><a href="#" aria-label="Instagram (placeholder link)">Instagram</a></li>
+          <li><a href="#" aria-label="Facebook (placeholder link)">Facebook</a></li>
+          <li><a href="#" aria-label="TikTok (placeholder link)">TikTok</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quick links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="coaches.html">Coaches</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="membership.html">Membership</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="signup.html">Sign Up</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Dukagjini Center,<br>Prishtina, Kosovo.</p>
+        <p>info@apexgym.example<br>+383 4X XXX XXX</p>
+      </div>
+      <div>
+        <h4>Opening hours</h4>
+        <p>Mon - Fri: 06:00 AM - 12:00 AM<br>Sat - Sun: 10:00 AM - 10:00 PM</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Developed by Eris Murseli &amp; Denisa Shabani</p>
+    </div>
+  </footer>
+    
+</body>
+
+</html>

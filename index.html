@@ -1,13 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="APEX GYM - modern gym at Dukagjini Center, Prishtina, Kosovo.">
+
+    <!-- Titulli, lidhja me Css dhe JavaScript -->
     <title>Home | APEX GYM</title>
+
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js"></script>
+    <script src="js/script.js" defer></script>
+
 </head>
+
 <body>
 
-    <!-- NAVIGATION BAR -->
+    <!--=== NAVIGATION BAR ===-->
      <header class="site-header">
         <nav class="navbar" aria-label="Main navigation">
 
@@ -25,7 +35,7 @@
                 <li class="nav-guest"><a href="login.html">Log In</a></li>
                 <li class="nav-guest"><a href="signup.html" class="btn btn-small">Sign Up</a></li>
 
-                <!-- Showwn when logged in -->
+                <!-- Shfaqet vetem kur behesh Login -->
                 <li class="nav-user" hidden>
                     <span id="nav-username" class="nav-greeting"></span>
                 </li>
@@ -33,12 +43,13 @@
                     <button type="button" id="logout-btn" class="btn btn-small btn-outline">Logout</button>
                 </li>
             </ul>
+
         </nav>
      </header>
 
      <main>
 
-        <!-- Hero Section -->
+        <!-- First Section - Hero -->
         <section class="hero" id="home">
             <div class="hero-content">
                 <h1>Unleash your potential.</h1>
@@ -50,30 +61,35 @@
             </div>
         </section>
 
-        <!-- Slider Section -->
+        <!-- Second Section - Slider -->
         <section class="section section-dark" aria-labelledby="highlights-title">
             <div class="container">
+
                 <h2 class="section-title" id="highlights-title">WHY TRAIN AT APEX</h2>
                 <p class="section-subtitle">Slide to see more...</p>
 
                 <div class="slider" id="slider" aria-roledescription="carousel" aria-label="APEX GYM Highlights">
                     <div class="slider-viewport">
                         <div class="slider-track" id="slider-track">
+
                             <article class="slide">
                                 <span class="slide-number">01 / 03</span>
                                 <h3>Strength Starts Here.</h3>
                                 <p>Free weights and machines for every level, open seven days a week in Dukagjini Center.</p>
                             </article>
+
                             <article class="slide">
                                 <span class="slide-number">02 / 03</span>
                                 <h3>Train Together.</h3>
                                 <p>Group Fitness sessions keep you motivated. They are included in the Premium and VIP memberships.</p>
                             </article>
+
                             <article class="slide">
                                 <span class="slide-number">03 / 03</span>
                                 <h3>Train one-to-one.</h3>
                                 <p>Personal Training benefits come with the VIP membership, with a coach who plans around your goals.</p>
                             </article>
+
                         </div>
                     </div>
 
@@ -82,13 +98,16 @@
                     </div>
 
                 </div>
+
             </div>
         </section>
 
         <!-- How to join -->
         <aside class="section section-light" aria-labelledby="joint-title">
             <div class="container">
+
                 <h2 class="section-title" id="join-title">HOW TO JOIN</h2>
+                
                 <ol class="steps">
                     <li>
                         <h3>Sign up</h3>
@@ -107,10 +126,11 @@
                         <p>Check you price, choose a start date and send your application.</p>
                     </li>
                 </ol>
+
             </div>
         </aside>
 
-        <!-- Footer -->
+        <!--=== Footer ===-->
         <footer class="site-footer">
             <div class="container footer-columns">
                 <div>
@@ -151,4 +171,5 @@
      </main>
 
 </body>
+
 </html>
