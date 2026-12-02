@@ -44,6 +44,50 @@
         </nav>
     </header>
 
+    <main class="form-page">
+        <section class="form-card">
+
+            <h1>Log in</h1>
+            <p class="form-intro">Step 2. Log in to choose a plan and apply.</p>
+
+            <form id="login-form" name="login" novalidate>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+                    <span class="error" id="email-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-field">
+                        <input type="password" id="password" name="password" autocomplete="current-password" required>
+                        <button type="button" class="toggle-password" data-target="password" aria-label="Show password" aria-pressed="false">Show</button>
+                    </div>
+                    <span class="error" id="password-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="choice"><input type="checkbox" id="rememberMe" name="rememberMe"> Remember my email on this device</label>
+                </div>
+
+                <button type="submit" class="btn btn-full">LOG IN</button>
+                <p class="form-message" id="login-message" role="status"></p>    
+                     
+            </form>
+
+      <!-- Shown by JS after a successful login -->
+      <div class="welcome-box" id="welcome-box" hidden>
+        <h2 id="welcome-text">Welcome!</h2>
+        <p>You are logged in. Next step: choose your membership plan.</p>
+        <a href="membership.html" class="btn">CHOOSE A PLAN</a>
+        <button type="button" id="welcome-logout" class="btn btn-outline">LOGOUT</button>
+      </div>
+
+      <p class="form-link" id="login-signup-link">New here? <a href="signup.html">Create an account</a></p>
+      <p class="demo-note">Demo only: login checks accounts stored in your browser (localStorage). This is not secure and is not real authentication.</p>
+    </section> 
+    </main>
 
     <!-- Footer -->
     <footer class="site-footer">
