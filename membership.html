@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="APEX GYM - modern gym at Dukagjini Center, Prishtina, Kosovo.">
+
+    <!--Titulli, lidhja me CSS dhe Javascript-->
+    <title>Membership Application | APEX GYM</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+
+</head>
+
+<body>
+
+    <!--=== NAVIGATION BAR ===-->
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+
+            <a href="index.html" class="logo" aria-label="APEX GYM home">
+            APEX<span>GYM</span></a>
+
+            <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria aria-expanded="fals" aria-controls="nav-menu">
+            <span></span><span></span><span></span></button>
+
+            <ul class="nav-links" id="nav-menu">
+                <li><a href="index.html" aria-current="page">home</a></li>
+                <li><a href="coaches.html">Coaches</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="membership.html">Membership</a></li>
+                <li class="nav-guest"><a href="login.html">Log In</a></li>
+                <li class="nav-guest"><a href="signup.html" class="btn btn-small">Sign Up</a></li>
+
+                <!-- Shfaqet vetem kur behesh Login -->
+                <li class="nav-user" hidden>
+                    <span id="nav-username" class="nav-greeting"></span>
+                </li>
+                <li class="nav-user" hidden>
+                    <button type="button" id="logout-btn" class="btn btn-small btn-outline">Logout</button>
+                </li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <header class="page-header">
+            <div class="container">
+                <h1>MEMBERSHIP</h1>
+                <p>Choose a plan, then pick how long you want to train. Longer plans cost less per month.</p>
+            </div>
+        </header>
+
+
+        <!-- First Section - Chose your plan -->
+        <section class="section section-dark" aria-label="Membership plans">
+            <div class="container">
+
+                <div class="duration-selector" id="duration-selector" role="group" aria-label="Membership duration">
+                    <button type="button" class="duration-btn active" data-months="1" data-discount="0">1 Month</button>
+                    <button type="button" class="duration-btn" data-months="3" data-discount="5">3 Months<small>-5%</small></button>
+                    <button type="button" class="duration-btn" data-months="6" data-discount="10">6 Months<small>-10%</small></button>
+                    <button type="button" class="duration-btn" data-months="12" data-discount="15">1 Year<small>-15%</small></button>
+                </div>
+
+                <div class="plans" id="plans">
+
+                    <article class="plan-card" data-plan="basic" data-price="20">
+
+                        <h2>BASIC</h2>
+                        <p class="plan-from">From €20 / month</p>
+                        <ul class="plan-features">
+                            <li>Gym access</li>
+                            <li>Standard equipment access</li>
+                            <li>Basic membership benefits</li>
+                        </ul>
+
+                        <div class="plan-price">
+                            <p class="price-original">Original: <span class="js-original">€20.00</span></p>
+                            <p class="price-discount">Discount: <span class="js-discount">0%</span></p>
+                            <p class="price-final">Total: <span class="js-final">€20.00</span></p>
+                        </div>
+
+                        <button type="button" class="btn choose-plan" data-plan="basic">CHOOSE PLAN</button>
+
+                    </article>
+
+                    <article class="plan-card plan-featured" data-plan="premium" data-price="30">
+
+                        <span class="badge">Recommended</span>
+                        <h2>PREMIUM</h2>
+                        <p class="plan-from">From €30 / month</p>
+                        <ul class="plan-features">
+                            <li>Full gym access</li>
+                            <li>Group Fitness sessions</li>
+                            <li>Additional membership benefits</li>
+                        </ul>
+
+                        <div class="plan-price">
+                            <p class="price-original">Original: <span class="js-original">€30.00</span></p>
+                            <p class="price-discount">Discount: <span class="js-discount">0%</span></p>
+                            <p class="price-final">Total: <span class="js-final">€30.00</span></p>
+                        </div>
+
+                        <button type="button" class="btn choose-plan" data-plan="premium">CHOOSE PLAN</button>
+
+                    </article>
+
+                    <article class="plan-card" data-plan="vip" data-price="45">
+
+                        <h2>VIP</h2>
+                        <p class="plan-from">From €45 / month</p>
+                        <ul class="plan-features">
+                            <li>Full gym access</li>
+                            <li>Personal Training benefits</li>
+                            <li>Priority benefits</li>
+                            <li>Additional exclusive services</li>
+                        </ul>
+
+                        <div class="plan-price">
+                            <p class="price-original">Original: <span class="js-original">€45.00</span></p>
+                            <p class="price-discount">Discount: <span class="js-discount">0%</span></p>
+                            <p class="price-final">Total: <span class="js-final">€45.00</span></p>
+                        </div>
+
+                        <button type="button" class="btn choose-plan" data-plan="vip">CHOOSE PLAN</button>
+
+                    </article>
+
+                </div>
+             
+
+                <aside class="note-box">
+                    <h2>Good to know</h2>
+                    <p>
+                        To apply you need an account: <a href="signup.html">sign up</a>, <a href="login.html">log in
+                        </a>, then press CHOOSE PLAN. This is a demo website: no real payments are made and no real membership is purchased.
+                    </p>
+                </aside>
+
+            </div>
+        </section>
+
+        
+
+        <!--=== Footer ===-->
+        <footer class="site-footer">
+        <div class="container footer-columns">
+
+            <div>
+                <a href="index.html" class="logo">APEX<span>GYM</span></a>
+                <p>Train strong in the heart of Prishtina.</p>
+                <ul class="social">
+                <li><a href="#" aria-label="Instagram (placeholder link)">Instagram</a></li>
+                <li><a href="#" aria-label="Facebook (placeholder link)">Facebook</a></li>
+                <li><a href="#" aria-label="TikTok (placeholder link)">TikTok</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Quick links</h4>
+                <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="coaches.html">Coaches</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="membership.html">Membership</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="signup.html">Sign Up</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Contact</h4>
+                <p>Dukagjini Center,<br>Prishtina, Kosovo.</p>
+                <p>info@apexgym.example<br>+383 4X XXX XXX</p>
+            </div>
+
+            <div>
+                <h4>Opening hours</h4>
+                <p>Mon - Fri: 06:00 AM - 12:00 AM<br>Sat - Sun: 10:00 AM - 10:00 PM</p>
+            </div>
+
+        </div>
+
+            <div class="footer-bottom">
+                <p>Developed by Eris Murseli &amp; Denisa Shabani</p>
+            </div>
+            
+    </footer>
+
+    </main>
+
+</body>
+
+</html>
