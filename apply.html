@@ -21,26 +21,27 @@
     <header class="site-header">
         <nav class="navbar" aria-label="Main navigation">
 
-            <a href="index.html" class="logo" aria-label="APEX GYM Home">APEX<span>GYM</span></a>
-            <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
-            <span></span><span></span><span></span></button>
-     
+            <a href="index.html" class="logo" aria-label="APEX GYM home">
+            APEX<span>GYM</span></a>
+
+            <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria aria-expanded="fals" aria-controls="nav-menu">
+                <span></span><span></span><span></span>
+            </button>
 
             <ul class="nav-links" id="nav-menu">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="coaches.html">Coaches</a></li>
-                <li><a href="about.html">About us</a></li>
-                <li><a href="membership.html" aria-current="page">Membership</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="membership.html">Membership</a></li>
 
-                <!-- show when not logged in (JS toggles these) -->
-                <li class="nav-guest"><a href="login.html">Login</a></li>
+                <!-- Shown when NOT logged in (JS toggles these) -->
+                <li class="nav-guest"><a href="login.html">Log In</a></li>
                 <li class="nav-guest"><a href="signup.html" class="btn btn-small">Sign Up</a></li>
 
-                <!-- Show when logged in-->
+                <!-- Shown when logged in (JS toggles these) -->
                 <li class="nav-user" hidden><span id="nav-username" class="nav-greeting"></span></li>
                 <li class="nav-user" hidden><button type="button" id="logout-btn" class="btn btn-small btn-outline">Logout</button></li>
             </ul>
-
         </nav>
     </header>
 
