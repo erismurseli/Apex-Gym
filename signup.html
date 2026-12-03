@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="APEX GYM - modern gym at Dukagjini Center, Prishtina, Kosovo.">
+
+    <!--Titulli, lidhja me CSS dhe Javascript-->
+    <title>Membership Application | APEX GYM</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+
+</head>
+
+<body>
+
+    <!--====  NAVIGATION BAR  ====-->
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+
+            <a href="index.html" class="logo" aria-label="APEX GYM Home">APEX<span>GYM</span></a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+            <span></span><span></span><span></span></button>
+     
+
+            <ul class="nav-links" id="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="coaches.html">Coaches</a></li>
+                <li><a href="about.html">About us</a></li>
+                <li><a href="membership.html" aria-current="page">Membership</a></li>
+
+                <!-- show when not logged in (JS toggles these) -->
+                <li class="nav-guest"><a href="login.html">Login</a></li>
+                <li class="nav-guest"><a href="signup.html" class="btn btn-small">Sign Up</a></li>
+
+                <!-- Show when logged in-->
+                <li class="nav-user" hidden><span id="nav-username" class="nav-greeting"></span></li>
+                <li class="nav-user" hidden><button type="button" id="logout-btn" class="btn btn-small btn-outline">Logout</button></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main class="form-page">
+        <section class="form-card">
+            
+            <h1>Create your account</h1>
+            <p class="form-intro">Step 1. An account lets you apply for a membership after you log in.</p>
+
+            <form id="signup-form" name="signup" novalidate>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First name</label>
+                        <input type="text" id="firstName" name="firstName" autocomplete="given-name" required>
+                        <span class="error" id="firstName-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Last name</label>
+                        <input type="text" id="lastName" name="lastName" autocomplete="family-name" required>
+                        <span class="error" id="lastName-error"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+                    <span class="error" id="email-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone number</label>
+                    <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+383 44 123 456" required>
+                    <span class="error" id="phone-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="goal">Main fitness goal</label>
+                    <select id="goal" name="goal" required>
+                        <option value="">Select a goal</option>
+                        <option value="strength">Get stronger</option>
+                        <option value="muscle">Build muscle</option>
+                        <option value="weight-loss">Lose weight</option>
+                        <option value="general">Stay fit and healthy</option>
+                    </select>
+                    <span class="error" id="goal-error"></span>
+                </div>
+
+                <fieldset class="form-group choice-group">
+                    <legend>Experience level</legend>
+                    <label class="choice"><input type="radio" name="experience" value="beginner"> Beginner</label>
+                    <label class="choice"><input type="radio" name="experience" value="intermediate"> Intermediate</label>
+                    <label class="choice"><input type="radio" name="experience" value="advanced"> Advanced</label>
+                    <span class="error" id="experience-error"></span>
+                </fieldset>
+
+                <div class="form-group">
+                    <label for="password">Password (at least 8 characters)</label>
+                    <div class="password-field">
+                        <input type="password" id="password" name="password" autocomplete="new-password" required>
+                        <button type="button" class="toggle-password" data-target="password" aria-label="Show password" aria-pressed="false">Show</button>
+                    </div>
+                    <span class="error" id="password-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm password</label>
+                    <div class="password-field">
+                        <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" required>
+                        <button type="button" class="toggle-password" data-target="confirmPassword" aria-label="Show password" aria-pressed="false">Show</button>
+                    </div>
+                    <span class="error" id="confirmPassword-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="choice">
+                        <input type="checkbox" id="newsletter" name="newsletter"> Send me gym news and offers (optional)
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="choice">
+                        <input type="checkbox" id="terms" name="terms" required> I understand this is a demo account and I agree to the terms
+                    </label>
+                    <span class="error" id="terms-error"></span>
+                </div>
+
+                <button type="submit" class="btn btn-full">CREATE ACCOUNT</button>
+                <p class="form-message" id="signup-message" role="status"></p>
+            </form>
+
+            <p class="form-link">Already have an account? <a href="login.html">Log in</a></p>
+            <p class="demo-note">Demo only: accounts are stored in your browser (localStorage). This is not secure and is not real authentication.</p>
+        
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-columns">
+
+            <div>
+                <a href="index.html" class="logo">APEX<span>GYM</span></a>
+                <p>Train strong in the heart of Prishtina.</p>
+                <ul class="social">
+                <li><a href="#" aria-label="Instagram (placeholder link)">Instagram</a></li>
+                <li><a href="#" aria-label="Facebook (placeholder link)">Facebook</a></li>
+                <li><a href="#" aria-label="TikTok (placeholder link)">TikTok</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Quick links</h4>
+                <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="coaches.html">Coaches</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="membership.html">Membership</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="signup.html">Sign Up</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Contact</h4>
+                <p>Dukagjini Center,<br>Prishtina, Kosovo.</p>
+                <p>info@apexgym.example<br>+383 4X XXX XXX</p>
+            </div>
+
+            <div>
+                <h4>Opening hours</h4>
+                <p>Mon - Fri: 06:00 AM - 12:00 AM<br>Sat - Sun: 10:00 AM - 10:00 PM</p>
+            </div>
+
+        </div>
+
+            <div class="footer-bottom">
+                <p>Developed by Eris Murseli &amp; Denisa Shabani</p>
+            </div>
+            
+    </footer>
+
+</body>
+
+</html>
