@@ -62,10 +62,10 @@
             <div class="container">
 
                 <div class="duration-selector" id="duration-selector" role="group" aria-label="Membership duration">
-                    <button type="button" class="duration-btn active" data-months="1" data-discount="0">1 Month</button>
-                    <button type="button" class="duration-btn" data-months="3" data-discount="5">3 Months<small>-5%</small></button>
-                    <button type="button" class="duration-btn" data-months="6" data-discount="10">6 Months<small>-10%</small></button>
-                    <button type="button" class="duration-btn" data-months="12" data-discount="15">1 Year<small>-15%</small></button>
+                    <button type="button" class="duration-btn active" data-months="1" data-discount="0" aria-pressed="true">1 Month</button>
+                    <button type="button" class="duration-btn" data-months="3" data-discount="5" aria-pressed="false">3 Months<small>-5%</small></button>
+                    <button type="button" class="duration-btn" data-months="6" data-discount="10" aria-pressed="false">6 Months<small>-10%</small></button>
+                    <button type="button" class="duration-btn" data-months="12" data-discount="15" aria-pressed="false">1 Year<small>-15%</small></button>
                 </div>
 
                 <div class="plans" id="plans">
@@ -117,9 +117,10 @@
                         <p class="plan-from">From €45 / month</p>
                         <ul class="plan-features">
                             <li>Full gym access</li>
-                            <li>Personal Training benefits</li>
+                            <li>Personal training benefits</li>
                             <li>Priority benefits</li>
                             <li>Additional exclusive services</li>
+                            <li>Group Fitness session</li>
                         </ul>
 
                         <div class="plan-price">
@@ -135,13 +136,13 @@
                 </div>
              
 
-                <aside class="note-box">
+                <div class="note-box">
                     <h2>Good to know</h2>
                     <p>
                         To apply you need an account: <a href="signup.html">sign up</a>, <a href="login.html">log in
                         </a>, then press CHOOSE PLAN. This is a demo website: no real payments are made and no real membership is purchased.
                     </p>
-                </aside>
+                </div>
 
             </div>
         </section>

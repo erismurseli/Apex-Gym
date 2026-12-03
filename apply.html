@@ -58,12 +58,12 @@
                 <div class="form-row">
                     <div class="form-group">
                         <label for="firstName">First name</label>
-                        <input type="text" id="firstName" name="firstName" required>
+                        <input type="text" id="firstName" name="firstName" autocomplete="given-name" required>
                         <span class="error" id="firstName-error"></span>
                     </div>
                     <div class="form-group">    
                         <label for="lastName">Last name</label>
-                        <input type="text" id="lastName" name="lastName" required>
+                        <input type="text" id="lastName" name="lastName" autocomplete="family-name" required>
                         <span class="error" id="lastName-error"></span>
                     </div>
                 </div>
@@ -71,12 +71,12 @@
                 <div class="form-row">
                     <div class="form-group">
                         <label for="email">Email address</label>
-                        <input type="email" id="email" name="email" required>
+                        <input type="email" id="email" name="email" autocomplete="email" required>
                         <span class="error" id="email-error"></span>
                     </div>
                     <div class="form-group">
                         <label for="phone">Phone number</label>
-                        <input type="tel" id="phone" name="phone" required>
+                        <input type="tel" id="phone" name="phone" autocomplete="tel" required>
                         <span class="error" id="phone-error"></span>
                     </div>
                 </div>
@@ -111,8 +111,8 @@
                     <span class="error" id="startDate-error"></span>
                 </div>
 
-                <!-- Summary -->
-                <aside class="summary-box" id="summary-box" aria-live="polite">
+                <!-- Second Section - Summary -->
+                <div class="summary-box" id="summary-box" aria-live="polite">
                     <h2>Your summary</h2>
                     <dl>
                         <dt>Package</dt><dd id="summary-plan">-</dd>
@@ -121,7 +121,7 @@
                         <dt>Discount</dt><dd id="summary-discount">-</dd>
                         <dt class="summary-total">Total price</dt><dd class="summary-total" id="summary-total">-</dd>
                     </dl>
-                </aside>
+                </div>
 
                 <button type="submit" class="btn btn-full">SEND APPLICATION</button>
                 <p class="form-message" id="application-message" role="status"></p>

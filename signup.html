@@ -94,7 +94,7 @@
 
                 <fieldset class="form-group choice-group">
                     <legend>Experience level</legend>
-                    <label class="choice"><input type="radio" name="experience" value="beginner"> Beginner</label>
+                    <label class="choice"><input type="radio" name="experience" value="beginner" required> Beginner</label>
                     <label class="choice"><input type="radio" name="experience" value="intermediate"> Intermediate</label>
                     <label class="choice"><input type="radio" name="experience" value="advanced"> Advanced</label>
                     <span class="error" id="experience-error"></span>
@@ -103,8 +103,8 @@
                 <div class="form-group">
                     <label for="password">Password (at least 8 characters)</label>
                     <div class="password-field">
-                        <input type="password" id="password" name="password" autocomplete="new-password" required>
-                        <button type="button" class="toggle-password" data-target="password" aria-label="Show password" aria-pressed="false">Show</button>
+                        <input type="password" id="password" name="password" minlength="8" autocomplete="new-password" required>
+                        <button type="button" class="toggle-password" data-target="password" aria-label="Show password">Show</button>
                     </div>
                     <span class="error" id="password-error"></span>
                 </div>
@@ -113,7 +113,7 @@
                     <label for="confirmPassword">Confirm password</label>
                     <div class="password-field">
                         <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" required>
-                        <button type="button" class="toggle-password" data-target="confirmPassword" aria-label="Show password" aria-pressed="false">Show</button>
+                        <button type="button" class="toggle-password" data-target="confirmPassword" aria-label="Show password">Show</button>
                     </div>
                     <span class="error" id="confirmPassword-error"></span>
                 </div>
