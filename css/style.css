@@ -1070,4 +1070,12 @@ p {
     .info-box {
         padding: 20px;
     }
-}   
+}
+
+.hero {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url("../images/gym-hero.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: calc(100vh - 90px);
+}
