@@ -283,3 +283,301 @@ if (signupForm) {
         }, 1500);
     });
 }
+/* ===== 7. LOG IN (login.html) ===== */
+
+const loginForm = document.getElementById('login-form');
+
+if (loginForm) {
+    const loginMesazhi = document.getElementById('login-message');
+    const welcomeBox = document.getElementById('welcome-box');
+    const welcomeText = document.getElementById('welcome-text');
+    const welcomeLogout = document.getElementById('welcome-logout');
+    const signupLink = document.getElementById('login-signup-link');
+    const emailFusha = document.getElementById('email');
+    const passFusha = document.getElementById('password');
+    const rememberMe = document.getElementById('rememberMe');
+
+    function shfaqWelcome(user) {
+        loginForm.hidden = true;
+        signupLink.hidden = true;
+        welcomeBox.hidden = false;
+        welcomeText.textContent = 'Welcome, ' + user.firstName + '!';
+    }
+
+    if (userIKyqur) {
+        shfaqWelcome(userIKyqur);
+    }
+
+    const emailIRuajtur = localStorage.getItem('apexRememberedEmail');
+    if (emailIRuajtur) {
+        emailFusha.value = emailIRuajtur;
+        rememberMe.checked = true;
+    }
+
+    welcomeLogout.addEventListener('click', dil);
+
+    loginForm.addEventListener('submit', (ngjarja) => {
+        ngjarja.preventDefault();
+        pastroGabimet(loginForm);
+        loginMesazhi.textContent = '';
+
+        const emaili = emailFusha.value.trim().toLowerCase();
+        const fjalekalimi = passFusha.value;
+        let eshteValide = true;
+
+        if (emaili === '') {
+            shfaqGabim('email', 'Please enter your email.');
+            eshteValide = false;
+        } else if (!emailRegex.test(emaili)) {
+            shfaqGabim('email', 'Please enter a valid email address.');
+            eshteValide = false;
+        }
+        if (fjalekalimi === '') {
+            shfaqGabim('password', 'Please enter your password.');
+            eshteValide = false;
+        }
+        if (!eshteValide) {
+            return;
+        }
+
+        const perdoruesit = merrPerdoruesit();
+        let userIGjetur = null;
+        for (let i = 0; i < perdoruesit.length; i++) {
+            if (perdoruesit[i].email === emaili && perdoruesit[i].password === fjalekalimi) {
+                userIGjetur = perdoruesit[i];
+            }
+        }
+
+        if (userIGjetur === null) {
+            shfaqMesazhin(loginMesazhi, 'Email or password is incorrect.', false);
+            return;
+        }
+
+        ruajUserinAktual(userIGjetur);
+
+        if (rememberMe.checked) {
+            localStorage.setItem('apexRememberedEmail', emaili);
+        } else {
+            localStorage.removeItem('apexRememberedEmail');
+        }
+
+        for (let i = 0; i < elementetGuest.length; i++) {
+            elementetGuest[i].hidden = true;
+        }
+        for (let i = 0; i < elementetUser.length; i++) {
+            elementetUser[i].hidden = false;
+        }
+        navUsername.textContent = 'Hi, ' + userIGjetur.firstName;
+        loginForm.reset();
+        shfaqWelcome(userIGjetur);
+    });
+}
+
+
+/* ===== 8. MEMBERSHIP (membership.html) ===== */
+
+const butonatKohezgjatjes = document.querySelectorAll('.duration-btn');
+const kartatPaketave = document.querySelectorAll('.plan-card');
+
+if (butonatKohezgjatjes.length > 0) {
+    let muajt = 1;
+    let zbritja = 0;
+
+    function perditesoCmimet() {
+        for (let i = 0; i < kartatPaketave.length; i++) {
+            const karta = kartatPaketave[i];
+            const cmimiMujor = Number(karta.dataset.price);
+            const cmimiOriginal = cmimiMujor * muajt;
+            const cmimiFinal = cmimiOriginal * (1 - zbritja / 100);
+
+            karta.querySelector('.js-original').textContent = '€' + cmimiOriginal.toFixed(2);
+            karta.querySelector('.js-discount').textContent = zbritja + '%';
+            karta.querySelector('.js-final').textContent = '€' + cmimiFinal.toFixed(2);
+        }
+    }
+
+    for (let i = 0; i < butonatKohezgjatjes.length; i++) {
+        butonatKohezgjatjes[i].addEventListener('click', (ngjarja) => {
+            const butoni = ngjarja.currentTarget;
+
+            for (let j = 0; j < butonatKohezgjatjes.length; j++) {
+                butonatKohezgjatjes[j].classList.remove('active');
+                butonatKohezgjatjes[j].setAttribute('aria-pressed', 'false');
+            }
+            butoni.classList.add('active');
+            butoni.setAttribute('aria-pressed', 'true');
+
+            muajt = Number(butoni.dataset.months);
+            zbritja = Number(butoni.dataset.discount);
+            perditesoCmimet();
+        });
+    }
+
+    const butonatZgjidh = document.querySelectorAll('.choose-plan');
+
+    for (let i = 0; i < butonatZgjidh.length; i++) {
+        butonatZgjidh[i].addEventListener('click', (ngjarja) => {
+            if (merrUserin() === null) {
+                alert('Please log in first to choose a plan.');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Ruajmë zgjedhjen thjesht me dy çelësa të thjeshtë tekst
+            localStorage.setItem('apexSelectedPlan', ngjarja.target.dataset.plan);
+            localStorage.setItem('apexSelectedMonths', String(muajt));
+            window.location.href = 'apply.html';
+        });
+    }
+
+    perditesoCmimet();
+}
+
+
+/* ===== 9. APPLY (apply.html) ===== */
+
+const applicationForm = document.getElementById('application-form');
+
+if (applicationForm) {
+
+    if (userIKyqur === null) {
+        alert('Please log in first to send an application.');
+        window.location.href = 'login.html';
+    }
+
+    const emriApply = document.getElementById('firstName');
+    const mbiemriApply = document.getElementById('lastName');
+    const emailApply = document.getElementById('email');
+    const telefoniApply = document.getElementById('phone');
+    const planSelect = document.getElementById('plan');
+    const durationSelect = document.getElementById('duration');
+    const dataFillimit = document.getElementById('startDate');
+    const applyMesazhi = document.getElementById('application-message');
+
+    const summaryPlan = document.getElementById('summary-plan');
+    const summaryDuration = document.getElementById('summary-duration');
+    const summaryOriginal = document.getElementById('summary-original');
+    const summaryDiscount = document.getElementById('summary-discount');
+    const summaryTotal = document.getElementById('summary-total');
+
+    const sot = new Date();
+    const muaji = String(sot.getMonth() + 1).padStart(2, '0');
+    const dita = String(sot.getDate()).padStart(2, '0');
+    const sotTekst = sot.getFullYear() + '-' + muaji + '-' + dita;
+    dataFillimit.min = sotTekst;
+
+    if (userIKyqur) {
+        emriApply.value = userIKyqur.firstName;
+        mbiemriApply.value = userIKyqur.lastName;
+        emailApply.value = userIKyqur.email;
+        telefoniApply.value = userIKyqur.phone;
+    }
+
+    // Lexojme zgjedhjen e ruajtur si tekst i thjeshte
+    const planIRuajtur = localStorage.getItem('apexSelectedPlan');
+    const muajtERuajtur = localStorage.getItem('apexSelectedMonths');
+    if (planIRuajtur && muajtERuajtur) {
+        planSelect.value = planIRuajtur;
+        durationSelect.value = muajtERuajtur;
+    }
+
+    function perditesoPermbledhjen() {
+        const plan = planSelect.value;
+        const muajt = durationSelect.value;
+
+        summaryPlan.textContent = plan === '' ? '-' : emratPaketave[plan];
+        summaryDuration.textContent = muajt === '' ? '-' : emratKohezgjatjes[muajt];
+
+        if (plan === '' || muajt === '') {
+            summaryOriginal.textContent = '-';
+            summaryDiscount.textContent = '-';
+            summaryTotal.textContent = '-';
+            return;
+        }
+
+        const cmimiOriginal = cmimet[plan] * Number(muajt);
+        const zbritja = zbritjet[muajt];
+        const cmimiFinal = cmimiOriginal * (1 - zbritja / 100);
+
+        summaryOriginal.textContent = '€' + cmimiOriginal.toFixed(2);
+        summaryDiscount.textContent = zbritja + '%';
+        summaryTotal.textContent = '€' + cmimiFinal.toFixed(2);
+    }
+
+    planSelect.addEventListener('change', perditesoPermbledhjen);
+    durationSelect.addEventListener('change', perditesoPermbledhjen);
+    perditesoPermbledhjen();
+
+    applicationForm.addEventListener('submit', (ngjarja) => {
+        ngjarja.preventDefault();
+        pastroGabimet(applicationForm);
+        applyMesazhi.textContent = '';
+
+        let eshteValide = true;
+        let fushaPare = null;
+
+        function gabim(fusha, id, mesazhi) {
+            shfaqGabim(id, mesazhi);
+            eshteValide = false;
+            if (fushaPare === null) {
+                fushaPare = fusha;
+            }
+        }
+
+        if (emriApply.value.trim() === '') {
+            gabim(emriApply, 'firstName', 'Please enter your first name.');
+        }
+        if (mbiemriApply.value.trim() === '') {
+            gabim(mbiemriApply, 'lastName', 'Please enter your last name.');
+        }
+        if (emailApply.value.trim() === '') {
+            gabim(emailApply, 'email', 'Please enter your email.');
+        } else if (!emailRegex.test(emailApply.value.trim().toLowerCase())) {
+            gabim(emailApply, 'email', 'Please enter a valid email address.');
+        }
+        if (telefoniApply.value.trim() === '') {
+            gabim(telefoniApply, 'phone', 'Please enter your phone number.');
+        } else if (!phoneRegex.test(telefoniApply.value.trim())) {
+            gabim(telefoniApply, 'phone', 'Phone number can only have digits, spaces, - and +.');
+        }
+        if (planSelect.value === '') {
+            gabim(planSelect, 'plan', 'Please select a package.');
+        }
+        if (durationSelect.value === '') {
+            gabim(durationSelect, 'duration', 'Please select a duration.');
+        }
+        if (dataFillimit.value === '') {
+            gabim(dataFillimit, 'startDate', 'Please choose a starting date.');
+        } else if (dataFillimit.value < sotTekst) {
+            gabim(dataFillimit, 'startDate', 'Starting date cannot be in the past.');
+        }
+
+        if (!eshteValide) {
+            fushaPare.focus();
+            return;
+        }
+
+        // Ruaj aplikimin si tekst i thjeshte ne localStorage
+        const muajt = Number(durationSelect.value);
+        const total = cmimet[planSelect.value] * muajt * (1 - zbritjet[muajt] / 100);
+
+        const aplikimiRi = emriApply.value.trim() + '|' +
+                           mbiemriApply.value.trim() + '|' +
+                           emailApply.value.trim().toLowerCase() + '|' +
+                           telefoniApply.value.trim() + '|' +
+                           planSelect.value + '|' +
+                           muajt + '|' +
+                           dataFillimit.value + '|' +
+                           total.toFixed(2) + ';;';
+
+        const aplikimetEkzistuese = localStorage.getItem('apexApplications') || '';
+        localStorage.setItem('apexApplications', aplikimetEkzistuese + aplikimiRi);
+
+        localStorage.removeItem('apexSelectedPlan');
+        localStorage.removeItem('apexSelectedMonths');
+
+        shfaqMesazhin(applyMesazhi, 'Application sent! Total: €' + total.toFixed(2) + '. See you at APEX GYM.', true);
+        applicationForm.reset();
+        perditesoPermbledhjen();
+    });
+}
